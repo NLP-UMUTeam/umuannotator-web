@@ -1,0 +1,30 @@
+#results { margin-top: 28px; scroll-margin-top: 16px; }
+#views { background: white; border: 1px solid var(--line); margin: 16px 0 22px; border-radius: 9px; padding: 4px; }
+#views button { flex: 1; padding: 11px 16px; }
+#views .active { background: var(--accent); color: white; }
+#view > * { margin-bottom: 16px; }
+.filters button { border-radius: 20px; font-size: .85rem; padding: 6px 12px; }
+.filters [aria-pressed=true] { background: var(--chip); border-color: transparent; }
+.filters [aria-pressed=false] { color: var(--muted); text-decoration: line-through; }
+.split { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 16px; }
+.annotated, aside, .cards > div, .table-wrap { background: white; border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+.annotated { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 2.1; font-size: 19px; }
+.mark { display: inline; font: inherit; padding: 3px 1px; border: 0; border-radius: 4px; white-space: inherit; overflow-wrap: anywhere; max-width: 100%; }
+.multiple { text-decoration: underline dotted; }
+.selected { outline: 2px solid var(--accent); }
+aside { max-height: 360px; overflow: auto; }
+aside p { font-size: .94rem; }
+.cards { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+.cards strong { display: block; font-size: 30px; }
+.bar { display: grid; grid-template-columns: 20% 1fr auto; gap: 14px; align-items: center; overflow-wrap: anywhere; }
+.bar div { background: var(--soft); border-radius: 8px; height: 14px; }
+.table-wrap { padding: 0; overflow: auto; max-height: 550px; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th,td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--soft); vertical-align: top; }
+th { position: sticky; top: 0; background: var(--soft); }
+td pre { min-width: 230px; max-width: 450px; }
+@media(max-width: 760px) {
+    .split { grid-template-columns: 100%; }
+    .cards { grid-template-columns: 1fr 1fr; }
+    .cards > div { padding: 12px; }
+}

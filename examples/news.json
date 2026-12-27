@@ -1,0 +1,626 @@
+{
+  "configuration": {
+    "id": "news_relations_es",
+    "name": "Spanish News",
+    "description": "Illustrative document based on the UMUAnnotator example. Some fields are simplified.",
+    "language": "es",
+    "annotators": [
+      {
+        "name": "ontology",
+        "color": "#ffd6d6"
+      },
+      {
+        "name": "stanza-ner",
+        "color": "#eadcf8"
+      },
+      {
+        "name": "temporal",
+        "color": "#d6e4ff"
+      },
+      {
+        "name": "quantity",
+        "color": "#fff2cc"
+      }
+    ]
+  },
+  "data": {
+    "text": "Pedro Sánchez afirmó ayer que el Gobierno invertirá 500 millones de euros en Madrid.",
+    "annotations": [
+      {
+        "text": "Pedro Sánchez",
+        "start": 0,
+        "end": 13,
+        "label": "PER",
+        "layer": "ner",
+        "source": "stanza",
+        "type": "ner",
+        "metadata": {
+          "language": "es"
+        }
+      },
+      {
+        "text": "ayer",
+        "start": 21,
+        "end": 25,
+        "label": "DATE",
+        "layer": "temporal",
+        "source": "duckling-temporal",
+        "type": "temporal",
+        "metadata": {
+          "normalized": "2026-12-26T00:00:00.000+01:00",
+          "reference_datetime_source": "source.publication_date"
+        }
+      },
+      {
+        "text": "Gobierno",
+        "start": 33,
+        "end": 41,
+        "label": "Politics",
+        "layer": "ontology",
+        "source": "resources/news_es.owl",
+        "type": "ontology",
+        "metadata": {
+          "match_source": "regex"
+        }
+      },
+      {
+        "text": "500 millones",
+        "start": 52,
+        "end": 64,
+        "label": "NUMBER",
+        "layer": "cantidades",
+        "source": "duckling-quantity",
+        "type": "cantidades",
+        "metadata": {
+          "normalized": 500000000
+        }
+      },
+      {
+        "text": "Madrid",
+        "start": 77,
+        "end": 83,
+        "label": "LOC",
+        "layer": "ner",
+        "source": "stanza",
+        "type": "ner",
+        "metadata": {
+          "language": "es"
+        }
+      }
+    ],
+    "relations": [
+      {
+        "type": "predicate_argument",
+        "predicate": {
+          "text": "afirmó",
+          "start": 14,
+          "end": 20,
+          "lemma": "afirmar"
+        },
+        "arguments": [
+          {
+            "text": "Pedro Sánchez",
+            "start": 0,
+            "end": 13,
+            "role": "subject",
+            "annotations": [
+              {
+                "text": "Pedro Sánchez",
+                "start": 0,
+                "end": 13,
+                "label": "PER",
+                "layer": "ner",
+                "source": "stanza",
+                "type": "ner",
+                "metadata": {
+                  "language": "es"
+                },
+                "match": "exact"
+              }
+            ]
+          },
+          {
+            "text": "que el Gobierno invertirá 500 millones de euros en Madrid",
+            "start": 26,
+            "end": 83,
+            "role": "clausal_complement",
+            "annotations": [
+              {
+                "text": "Gobierno",
+                "start": 33,
+                "end": 41,
+                "label": "Politics",
+                "layer": "ontology",
+                "source": "resources/news_es.owl",
+                "type": "ontology",
+                "metadata": {
+                  "match_source": "regex"
+                },
+                "match": "contained"
+              },
+              {
+                "text": "500 millones",
+                "start": 52,
+                "end": 64,
+                "label": "NUMBER",
+                "layer": "cantidades",
+                "source": "duckling-quantity",
+                "type": "cantidades",
+                "metadata": {
+                  "normalized": 500000000
+                },
+                "match": "contained"
+              },
+              {
+                "text": "Madrid",
+                "start": 77,
+                "end": 83,
+                "label": "LOC",
+                "layer": "ner",
+                "source": "stanza",
+                "type": "ner",
+                "metadata": {
+                  "language": "es"
+                },
+                "match": "contained"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "predicate_argument",
+        "predicate": {
+          "text": "invertirá",
+          "start": 42,
+          "end": 51,
+          "lemma": "invertir"
+        },
+        "arguments": [
+          {
+            "text": "Gobierno",
+            "start": 33,
+            "end": 41,
+            "role": "subject",
+            "annotations": [
+              {
+                "text": "Gobierno",
+                "start": 33,
+                "end": 41,
+                "label": "Politics",
+                "layer": "ontology",
+                "source": "resources/news_es.owl",
+                "type": "ontology",
+                "metadata": {
+                  "match_source": "regex"
+                },
+                "match": "exact"
+              }
+            ]
+          },
+          {
+            "text": "500 millones de euros",
+            "start": 52,
+            "end": 73,
+            "role": "object",
+            "annotations": [
+              {
+                "text": "500 millones",
+                "start": 52,
+                "end": 64,
+                "label": "NUMBER",
+                "layer": "cantidades",
+                "source": "duckling-quantity",
+                "type": "cantidades",
+                "metadata": {
+                  "normalized": 500000000
+                },
+                "match": "contained"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "reported_speech",
+        "predicate": {
+          "text": "afirmó",
+          "start": 14,
+          "end": 20,
+          "lemma": "afirmar"
+        },
+        "arguments": [
+          {
+            "text": "Pedro Sánchez",
+            "start": 0,
+            "end": 13,
+            "role": "speaker",
+            "annotations": [
+              {
+                "text": "Pedro Sánchez",
+                "start": 0,
+                "end": 13,
+                "label": "PER",
+                "layer": "ner",
+                "source": "stanza",
+                "type": "ner",
+                "metadata": {
+                  "language": "es"
+                },
+                "match": "exact"
+              }
+            ]
+          },
+          {
+            "text": "que el Gobierno invertirá 500 millones de euros en Madrid",
+            "start": 26,
+            "end": 83,
+            "role": "content",
+            "annotations": [
+              {
+                "text": "Gobierno",
+                "start": 33,
+                "end": 41,
+                "label": "Politics",
+                "layer": "ontology",
+                "source": "resources/news_es.owl",
+                "type": "ontology",
+                "metadata": {
+                  "match_source": "regex"
+                },
+                "match": "contained"
+              },
+              {
+                "text": "500 millones",
+                "start": 52,
+                "end": 64,
+                "label": "NUMBER",
+                "layer": "cantidades",
+                "source": "duckling-quantity",
+                "type": "cantidades",
+                "metadata": {
+                  "normalized": 500000000
+                },
+                "match": "contained"
+              },
+              {
+                "text": "Madrid",
+                "start": 77,
+                "end": 83,
+                "label": "LOC",
+                "layer": "ner",
+                "source": "stanza",
+                "type": "ner",
+                "metadata": {
+                  "language": "es"
+                },
+                "match": "contained"
+              }
+            ]
+          }
+        ],
+        "source": "resources/relation_extractors/reported_speech_es.yml",
+        "metadata": {
+          "speech_type": "indirect",
+          "reporting_lemma": "afirmar"
+        }
+      }
+    ],
+    "metadata": {
+      "source": {
+        "publication_date": "2026-12-27"
+      },
+      "stanza": {
+        "tokens": [
+          {
+            "text": "Pedro",
+            "start": 0,
+            "end": 5,
+            "id": 1,
+            "lemma": "Pedro",
+            "upos": "PROPN",
+            "head": 3,
+            "deprel": "nsubj"
+          },
+          {
+            "text": "Sánchez",
+            "start": 6,
+            "end": 13,
+            "id": 2,
+            "lemma": "Sánchez",
+            "upos": "PROPN",
+            "head": 1,
+            "deprel": "flat"
+          },
+          {
+            "text": "afirmó",
+            "start": 14,
+            "end": 20,
+            "id": 3,
+            "lemma": "afirmar",
+            "upos": "VERB",
+            "head": 0,
+            "deprel": "root"
+          },
+          {
+            "text": "ayer",
+            "start": 21,
+            "end": 25,
+            "id": 4,
+            "lemma": "ayer",
+            "upos": "ADV",
+            "head": 3,
+            "deprel": "advmod"
+          },
+          {
+            "text": "que",
+            "start": 26,
+            "end": 29,
+            "id": 5,
+            "lemma": "que",
+            "upos": "SCONJ",
+            "head": 8,
+            "deprel": "mark"
+          },
+          {
+            "text": "el",
+            "start": 30,
+            "end": 32,
+            "id": 6,
+            "lemma": "el",
+            "upos": "DET",
+            "head": 7,
+            "deprel": "det"
+          },
+          {
+            "text": "Gobierno",
+            "start": 33,
+            "end": 41,
+            "id": 7,
+            "lemma": "Gobierno",
+            "upos": "NOUN",
+            "head": 8,
+            "deprel": "nsubj"
+          },
+          {
+            "text": "invertirá",
+            "start": 42,
+            "end": 51,
+            "id": 8,
+            "lemma": "invertir",
+            "upos": "VERB",
+            "head": 3,
+            "deprel": "ccomp"
+          },
+          {
+            "text": "500",
+            "start": 52,
+            "end": 55,
+            "id": 9,
+            "lemma": "500",
+            "upos": "NUM",
+            "head": 10,
+            "deprel": "nummod"
+          },
+          {
+            "text": "millones",
+            "start": 56,
+            "end": 64,
+            "id": 10,
+            "lemma": "millón",
+            "upos": "NOUN",
+            "head": 8,
+            "deprel": "obj"
+          },
+          {
+            "text": "de",
+            "start": 65,
+            "end": 67,
+            "id": 11,
+            "lemma": "de",
+            "upos": "ADP",
+            "head": 12,
+            "deprel": "case"
+          },
+          {
+            "text": "euros",
+            "start": 68,
+            "end": 73,
+            "id": 12,
+            "lemma": "euro",
+            "upos": "NOUN",
+            "head": 10,
+            "deprel": "nmod"
+          },
+          {
+            "text": "en",
+            "start": 74,
+            "end": 76,
+            "id": 13,
+            "lemma": "en",
+            "upos": "ADP",
+            "head": 14,
+            "deprel": "case"
+          },
+          {
+            "text": "Madrid",
+            "start": 77,
+            "end": 83,
+            "id": 14,
+            "lemma": "Madrid",
+            "upos": "PROPN",
+            "head": 8,
+            "deprel": "obl"
+          },
+          {
+            "text": ".",
+            "start": 83,
+            "end": 84,
+            "id": 15,
+            "lemma": ".",
+            "upos": "PUNCT",
+            "head": 3,
+            "deprel": "punct"
+          }
+        ],
+        "sentences": [
+          {
+            "id": 0,
+            "words": [
+              {
+                "text": "Pedro",
+                "start": 0,
+                "end": 5,
+                "id": 1,
+                "lemma": "Pedro",
+                "upos": "PROPN",
+                "head": 3,
+                "deprel": "nsubj"
+              },
+              {
+                "text": "Sánchez",
+                "start": 6,
+                "end": 13,
+                "id": 2,
+                "lemma": "Sánchez",
+                "upos": "PROPN",
+                "head": 1,
+                "deprel": "flat"
+              },
+              {
+                "text": "afirmó",
+                "start": 14,
+                "end": 20,
+                "id": 3,
+                "lemma": "afirmar",
+                "upos": "VERB",
+                "head": 0,
+                "deprel": "root"
+              },
+              {
+                "text": "ayer",
+                "start": 21,
+                "end": 25,
+                "id": 4,
+                "lemma": "ayer",
+                "upos": "ADV",
+                "head": 3,
+                "deprel": "advmod"
+              },
+              {
+                "text": "que",
+                "start": 26,
+                "end": 29,
+                "id": 5,
+                "lemma": "que",
+                "upos": "SCONJ",
+                "head": 8,
+                "deprel": "mark"
+              },
+              {
+                "text": "el",
+                "start": 30,
+                "end": 32,
+                "id": 6,
+                "lemma": "el",
+                "upos": "DET",
+                "head": 7,
+                "deprel": "det"
+              },
+              {
+                "text": "Gobierno",
+                "start": 33,
+                "end": 41,
+                "id": 7,
+                "lemma": "Gobierno",
+                "upos": "NOUN",
+                "head": 8,
+                "deprel": "nsubj"
+              },
+              {
+                "text": "invertirá",
+                "start": 42,
+                "end": 51,
+                "id": 8,
+                "lemma": "invertir",
+                "upos": "VERB",
+                "head": 3,
+                "deprel": "ccomp"
+              },
+              {
+                "text": "500",
+                "start": 52,
+                "end": 55,
+                "id": 9,
+                "lemma": "500",
+                "upos": "NUM",
+                "head": 10,
+                "deprel": "nummod"
+              },
+              {
+                "text": "millones",
+                "start": 56,
+                "end": 64,
+                "id": 10,
+                "lemma": "millón",
+                "upos": "NOUN",
+                "head": 8,
+                "deprel": "obj"
+              },
+              {
+                "text": "de",
+                "start": 65,
+                "end": 67,
+                "id": 11,
+                "lemma": "de",
+                "upos": "ADP",
+                "head": 12,
+                "deprel": "case"
+              },
+              {
+                "text": "euros",
+                "start": 68,
+                "end": 73,
+                "id": 12,
+                "lemma": "euro",
+                "upos": "NOUN",
+                "head": 10,
+                "deprel": "nmod"
+              },
+              {
+                "text": "en",
+                "start": 74,
+                "end": 76,
+                "id": 13,
+                "lemma": "en",
+                "upos": "ADP",
+                "head": 14,
+                "deprel": "case"
+              },
+              {
+                "text": "Madrid",
+                "start": 77,
+                "end": 83,
+                "id": 14,
+                "lemma": "Madrid",
+                "upos": "PROPN",
+                "head": 8,
+                "deprel": "obl"
+              },
+              {
+                "text": ".",
+                "start": 83,
+                "end": 84,
+                "id": 15,
+                "lemma": ".",
+                "upos": "PUNCT",
+                "head": 3,
+                "deprel": "punct"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

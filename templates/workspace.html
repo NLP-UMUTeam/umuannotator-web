@@ -1,0 +1,49 @@
+<header>
+  <div>
+    <div class="eyebrow">University of Murcia · Language technologies</div>
+    <h1>UMUAnnotator<span>.</span></h1>
+    <p>Explore semantic annotations, linguistic features and relations in text.</p>
+  </div>
+  <a class="brand" href="https://valencia.inf.um.es/umuteam/" aria-label="UMUTeam website">UMUTeam<small>UNIVERSITY OF<br><b>MURCIA</b></small></a>
+</header>
+<div class="row spread">
+  <nav id="documents" aria-label="Analyses"></nav>
+  <button id="connection" title="Check API connection again"></button>
+</div>
+<form id="editor">
+  <div class="row spread">
+    <strong>Input text</strong>
+    <div class="row actions">
+      <button type="button" id="example">View example</button>
+      <button type="button" id="upload">↑ Upload TXT</button>
+      <input hidden type="file" id="file" accept=".txt,text/plain">
+    </div>
+  </div>
+  <textarea id="text" aria-label="Input text" rows="5" placeholder="Type or paste the text you want to analyse…" required></textarea>
+  <div class="row spread">
+    <button id="details" aria-expanded="false" aria-controls="extra" type="button">Metadata &amp; options</button>
+    <small id="count"></small>
+  </div>
+  <div id="extra" hidden>
+    <label>Document metadata (JSON object)
+      <textarea id="metadata" rows="3" spellcheck="false" placeholder='{"source":{"publication_date":"2026-12-27"}}'></textarea>
+    </label>
+    <label>Output profile
+      <select id="profile"><option value="full">Full</option><option value="compact">Compact</option></select>
+    </label>
+  </div>
+  <div class="controls">
+    <label>Configuration<select id="configuration"></select></label>
+    <button class="primary" id="run">Analyse text</button>
+  </div>
+  <small id="description"></small>
+</form>
+<p id="message" role="status"></p>
+<section id="results" hidden>
+  <div class="row spread">
+    <h2 id="title"></h2>
+    <small id="origin"></small>
+  </div>
+  <nav id="views" aria-label="Result views"></nav>
+  <section id="view"></section>
+</section>

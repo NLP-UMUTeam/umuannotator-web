@@ -1,0 +1,40 @@
+header,.row,nav,.tab { display: flex; align-items: center; gap: 12px; }
+header,.spread { justify-content: space-between; }
+.row { flex-wrap: wrap; }
+header { margin-bottom: 32px; }
+.eyebrow { font: 600 11px/1.5 monospace; letter-spacing: .12em; text-transform: uppercase; }
+.brand { background: #101010; border-radius: 50%; width: 104px; height: 104px; flex: none; color: white; text-align: center; text-decoration: none; overflow: hidden; font-size: 19px; padding-top: 26px; letter-spacing: -.04em; }
+.brand small { background: var(--accent); display: block; color: white; padding: 6px 0 20px; font-size: 8px; line-height: 1.25; letter-spacing: .04em; }
+.brand b { font-size: 12px; }
+nav { overflow-x: auto; gap: 4px; max-width: 100%; }
+nav button { white-space: nowrap; border: 0; background: transparent; }
+#documents { flex: 1; }
+.tab { gap: 0; border-radius: 8px 8px 0 0; color: var(--muted); }
+.tab button:first-child { overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
+.tab button:last-child { padding-left: 4px; font-size: 18px; }
+.tab.active, .new, form { background: var(--soft); }
+.active button:first-child, #details, #message { color: var(--accent); }
+.new { font-size: 20px; padding: 3px 13px; }
+#connection, #details, .link { border: none; background: transparent; padding: 4px 0; font-size: .85rem; }
+#connection { color: var(--muted); font-weight: 400; }
+#connection:before { content: ''; display: inline-block; width: 8px; height: 8px; background: #b47700; border-radius: 50%; margin-right: 7px; }
+#connection.online:before { background: #188353; }
+form { padding: clamp(16px, 2.6vw, 32px); border-radius: 0 12px 12px 12px; }
+#text { padding: 14px 16px; margin: 12px 0 6px; font-size: 17px; }
+#details:before { content: '+ '; }
+#details[aria-expanded=true]:before { content: '− '; }
+#extra,.controls { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 20px; margin-top: 15px; }
+#metadata { font: 14px/1.5 monospace; }
+.controls { align-items: end; }
+.primary { background: var(--ink); color: white; height: 46px; border: none; }
+.primary:hover:not(:disabled) { background: var(--accent); color: white; }
+#description:not(:empty) { display: block; margin-top: 10px; }
+#message:not(:empty) { margin-top: 14px; }
+@media(max-width: 700px) {
+    .brand { display: none; }
+    #extra,.controls { grid-template-columns: 1fr; gap: 10px; }
+    #documents { flex: 0 0 100%; order: 2; }
+    .actions button { padding: 7px; }
+    .row { gap: 6px; }
+    form { border-radius: 0 0 10px 10px; }
+}
