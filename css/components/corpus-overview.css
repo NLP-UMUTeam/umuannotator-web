@@ -1,0 +1,74 @@
+.corpus-overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    font-variant-numeric: tabular-nums;
+}
+.corpus-overview h3 { margin: 0 0 14px; font-size: 1.05rem; }
+.metric-intro, .metric-charts { display: grid; gap: 24px; }
+.metric-intro {
+    grid-template-columns: minmax(0, 1fr) auto;
+    background: var(--soft);
+    border-radius: 9px;
+    padding: 20px;
+    align-items: center;
+}
+.metric-intro h3 { margin: 0; }
+.metric-coverage > div:not(.metric-track) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+    align-items: baseline;
+    font-size: .9rem;
+}
+.metric-coverage strong { color: var(--accent); font-size: 1.35rem; }
+.metric-average { border-left: 1px solid var(--line); padding-left: 24px; }
+.metric-average strong { display: block; font-size: 1.65rem; margin-top: 6px; }
+.metric-track {
+    background: var(--soft);
+    height: 12px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.metric-track span { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
+.metric-coverage .metric-track { background: #dcd9d6; margin: 12px 0; }
+.metric-charts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.metric-bars { list-style: none; padding: 0; margin: 0; max-height: 23rem; overflow: auto; }
+.metric-bars li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(3ch, auto) 8ch;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    font-size: .93rem;
+    overflow-wrap: anywhere;
+}
+.metric-bars small, .metric-bars strong { text-align: right; }
+.corpus-overview .table-wrap { max-height: 25rem; overflow: auto; }
+.corpus-overview table { width: 100%; }
+.corpus-overview th { position: sticky; top: 0; background: var(--soft); z-index: 1; }
+.corpus-overview th button {
+    background: transparent;
+    border: 0;
+    font: inherit;
+    padding: 4px 0;
+    color: inherit;
+    white-space: nowrap;
+}
+.corpus-overview th button::after { content: " ↕"; color: #777; }
+.corpus-overview th[aria-sort] button { color: var(--accent); }
+.corpus-overview th[aria-sort=ascending] button::after { content: " ↑"; color: inherit; }
+.corpus-overview th[aria-sort=descending] button::after { content: " ↓"; color: inherit; }
+.corpus-overview td { overflow-wrap: anywhere; min-width: 7rem; }
+.corpus-overview tr > :nth-last-child(-n+2) { text-align: right; white-space: nowrap; min-width: 5rem; }
+.corpus-overview summary { cursor: pointer; }
+.corpus-overview pre { max-height: 50vh; overflow: auto; }
+@media (max-width: 850px) {
+    .metric-charts, .metric-intro { grid-template-columns: minmax(0, 1fr); }
+    .metric-average { border: 0; padding: 0; }
+}
+@media (max-width: 480px) {
+    .metric-bars li { grid-template-columns: minmax(0, 1fr) auto auto; }
+    .metric-bars .metric-track { grid-row: 2; grid-column: 1 / -1; height: 8px; }
+}
