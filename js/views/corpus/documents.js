@@ -1,5 +1,10 @@
 import { button, element, table } from "../../utils/dom.js";
 import { renderDocumentView } from "../../components/document-view.js";
+import { views } from "../index.js";
+import { renderMetrics } from "../metrics.js";
+
+const { Data, ...analysisViews } = views;
+const documentViews = { ...analysisViews, Metrics: renderMetrics, Data };
 
 const pageSize = 10;
 
@@ -65,7 +70,7 @@ export function renderDocuments(root, corpus) {
             list.append(pages);
         }
         renderDocumentView(nav, detail, documents[index], corpus.configuration,
-            navigation.documentView, name => { navigation.documentView = name; });
+            navigation.documentView, name => { navigation.documentView = name; }, "", documentViews);
         if (focus) {
             position.tabIndex = -1;
             position.focus({preventScroll: true});
