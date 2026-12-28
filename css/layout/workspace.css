@@ -3,9 +3,18 @@ header,.spread { justify-content: space-between; }
 .row { flex-wrap: wrap; }
 header { margin-bottom: 32px; }
 .eyebrow { font: 600 11px/1.5 monospace; letter-spacing: .12em; text-transform: uppercase; }
-.brand { background: #101010; border-radius: 50%; width: 104px; height: 104px; flex: none; color: white; text-align: center; text-decoration: none; overflow: hidden; font-size: 19px; padding-top: 26px; letter-spacing: -.04em; }
-.brand small { background: var(--accent); display: block; color: white; padding: 6px 0 20px; font-size: 8px; line-height: 1.25; letter-spacing: .04em; }
-.brand b { font-size: 12px; }
+.brand {
+    display: block;
+    flex-shrink: 0;
+    width: 112px;
+    height: 112px;
+}
+
+.brand img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
 nav { overflow-x: auto; gap: 4px; max-width: 100%; }
 nav button { white-space: nowrap; border: 0; background: transparent; }
 #documents { flex: 1; }
