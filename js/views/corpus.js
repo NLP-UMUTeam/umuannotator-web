@@ -20,10 +20,18 @@ export function renderCorpus(container, corpus) {
     const panel = element("section", null, "corpus-panel");
     container.append(nav, panel);
 
+    function openDocument(index) {
+        navigation.index = index;
+        navigation.documentView = "Annotations";
+        navigation.section = "Documents";
+        renderCorpus(container, corpus);
+        container.querySelector(".document-controls strong")?.scrollIntoView({ block: "center" });
+    }
+
     function show(section) {
         navigation.section = section;
         panel.replaceChildren();
-        corpusViews[section](panel, corpus);
+        corpusViews[section](panel, corpus, openDocument);
     }
 
     renderViewTabs(nav, Object.keys(corpusViews), navigation.section, show);

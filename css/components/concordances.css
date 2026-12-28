@@ -1,0 +1,45 @@
+.corpus-nav { flex-wrap: wrap; }
+.kwic { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.kwic-filters {
+    display: grid;
+    grid-template-columns: minmax(10rem, 1fr) minmax(12rem, 2fr) 9rem auto;
+    align-items: center;
+    gap: 12px;
+}
+.kwic-filters > * { min-width: 0; }
+.kwic-filters label, .kwic-toolbar { display: flex; align-items: center; gap: 9px; margin: 0; }
+.kwic-filters [type=checkbox] { width: auto; margin: 0; accent-color: var(--accent); }
+.kwic .kwic-toolbar { justify-content: space-between; flex-wrap: wrap; }
+.kwic [hidden] { display: none; }
+.kwic .table-wrap { max-height: 65vh; overflow: auto; border: 1px solid var(--line); border-radius: 9px; }
+.kwic table { width: 100%; min-width: 620px; table-layout: fixed; }
+.kwic th { position: sticky; top: 0; background: var(--soft); z-index: 1; }
+.kwic :is(th,td) { white-space: normal; overflow-wrap: anywhere; padding: 10px; text-align: left; }
+.kwic tr > :first-child { width: 15%; }
+.kwic tr > :nth-child(2) { text-align: right; }
+.kwic tr > :nth-child(3) { text-align: center; width: 21%; }
+.kwic th button, .kwic .kwic-id, .kwic .kwic-match {
+    font: inherit;
+    font-weight: 600;
+    padding: 4px;
+    background: transparent;
+    color: inherit;
+    border: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+}
+.kwic .kwic-id, .kwic th[aria-sort] button { color: var(--accent); }
+.kwic .kwic-match { background: #fae7ea; color: #8d1027; border-radius: 4px; padding: 5px 9px; }
+.kwic .kwic-match:hover, .kwic .kwic-id:hover { text-decoration: underline; }
+.kwic th button::after { content: " ↕"; }
+.kwic th[aria-sort=ascending] button::after { content: " ↑"; }
+.kwic th[aria-sort=descending] button::after { content: " ↓"; }
+.kwic tbody tr:hover { background: var(--soft); }
+@media (max-width: 900px) {
+    .kwic-filters { grid-template-columns: 1fr 1.5fr; }
+}
+@media (max-width: 540px) {
+    .kwic-filters { grid-template-columns: minmax(0, 1fr); }
+    .kwic .table-wrap { max-height: 72vh; }
+}
