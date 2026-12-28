@@ -1,0 +1,46 @@
+.input-modes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    background: white;
+    padding: 4px;
+    border: 1px solid #deded9;
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+}
+.input-modes button { border: 0; min-height: 44px; padding: 8px; }
+.input-modes button[aria-pressed=true] { background: var(--accent); color: white; }
+#chooseFiles {
+    width: 100%;
+    border: 1px dashed var(--muted);
+    padding: 28px 12px;
+    margin: 12px 0 6px;
+}
+#fileList { padding: 0; margin: 0; max-height: 220px; overflow: auto; }
+#fileList li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid #deded9;
+    overflow-wrap: anywhere;
+}
+#fileList button { flex-shrink: 0; }
+#fileStatus { margin-top: 8px; font-size: .9rem; }
+#batchOptions, .corpus-totals {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    gap: 14px;
+    margin: 18px 0;
+}
+#batchOptions input { margin-top: 6px; }
+.corpus-totals > div {
+    padding: 16px;
+    border: 1px solid #deded9;
+    background: white;
+    border-radius: var(--radius);
+}
+.corpus-totals strong { display: block; font-size: 1.65rem; }
+#view details { margin-top: 12px; }
+#view details pre { max-height: 65vh; overflow: auto; }

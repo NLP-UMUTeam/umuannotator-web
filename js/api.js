@@ -2,7 +2,10 @@ import { config } from "./config.js";
 
 async function request(path, options = {}) {
     const response = await fetch(config.apiBaseUrl.replace(/\/$/, "") + path, options);
-    const data = await response.json().catch(() => null);
+    const data = await response.json().catch(error => {
+        if (error.name === "AbortError") throw error;
+        return null;
+    });
     if (!response.ok || !data) {
         const detail = data?.detail;
         const message = Array.isArray(detail)
@@ -32,4 +35,11 @@ export function analyze(payload, signal) {
         body: JSON.stringify(payload),
         signal,
     });
+}
+
+export function analyzeBatch(files, options, signal) {
+    const body = new FormData();
+    for (const file of files) body.append("files", file, file.name);
+    for (const [name, value] of Object.entries(options)) body.append(name, value);
+    return request("/analyze/batch", { method: "POST", body, signal });
 }

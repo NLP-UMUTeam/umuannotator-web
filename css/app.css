@@ -2,3 +2,4 @@
 @import "./base/document.css";
 @import "./layout/workspace.css";
 @import "./components/results.css";
+@import "./components/input-mode.css";

@@ -5,6 +5,8 @@ export function createAnalysis() {
     const item = {
         name: "Analysis " + ++serial,
         configId: state.configurations[0]?.id || "",
+        mode: "text", files: [], corpus: null,
+        options: { text_mode: "document", text_column: "text", id_column: "id", sep: ",", top: "20" },
         text: "", metadata: "", profile: "full",
         result: null, view: "Annotations", request: null, message: "",
     };

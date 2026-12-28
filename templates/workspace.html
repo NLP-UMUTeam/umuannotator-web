@@ -4,36 +4,66 @@
     <h1>UMUAnnotator<span>.</span></h1>
     <p>Explore semantic annotations, linguistic features and relations in text.</p>
   </div>
-  <a class="brand"
-   href="https://valencia.inf.um.es/umuteam/"
-   target="_blank"
-   rel="noopener noreferrer">
-    <img src="img/umuteam.svg"
-         alt="UMUTeam — University of Murcia"
-         width="112"
-         height="112">
-</a>
+  <a class="brand" href="https://valencia.inf.um.es/umuteam/" target="_blank" rel="noopener noreferrer">
+    <img src="img/umuteam.svg" alt="UMUTeam — University of Murcia" width="112" height="112">
+  </a>
 </header>
 <div class="row spread">
   <nav id="documents" aria-label="Analyses"></nav>
   <button id="connection" title="Check API connection again"></button>
 </div>
 <form id="editor">
-  <div class="row spread">
-    <strong>Input text</strong>
-    <div class="row actions">
-      <button type="button" id="example">View example</button>
-      <button type="button" id="upload">↑ Upload TXT</button>
-      <input hidden type="file" id="file" accept=".txt,text/plain">
+  <div class="input-modes" role="group" aria-label="Input mode">
+    <button type="button" id="textMode" aria-pressed="true" aria-controls="textPanel">Text</button>
+    <button type="button" id="filesMode" aria-pressed="false" aria-controls="filesPanel">Upload files</button>
+  </div>
+  <div id="textPanel">
+    <div class="row spread">
+      <strong>Input text</strong>
+      <div class="row actions">
+        <button type="button" id="example">View example</button>
+        <button type="button" id="upload">↑ Open TXT</button>
+        <input hidden type="file" id="file" accept=".txt,text/plain">
+      </div>
+    </div>
+    <textarea id="text" aria-label="Input text" rows="5" placeholder="Type or paste the text you want to analyse…" required></textarea>
+    <div class="row spread">
+      <button id="details" aria-expanded="false" aria-controls="extra" type="button">Metadata &amp; options</button>
+      <small id="count"></small>
     </div>
   </div>
-  <textarea id="text" aria-label="Input text" rows="5" placeholder="Type or paste the text you want to analyse…" required></textarea>
-  <div class="row spread">
-    <button id="details" aria-expanded="false" aria-controls="extra" type="button">Metadata &amp; options</button>
-    <small id="count"></small>
+  <div id="filesPanel" hidden>
+    <div class="row spread">
+      <strong>Corpus files</strong>
+      <button type="button" id="clearFiles" hidden>Clear files</button>
+    </div>
+    <button type="button" id="chooseFiles" aria-describedby="fileHint">+ Choose files</button>
+    <input hidden type="file" id="files" multiple accept=".txt,.csv,.jsonl">
+    <small id="fileHint">TXT, CSV or JSONL · Selected files will be analysed together as one corpus.</small>
+    <p id="fileStatus" role="status"></p>
+    <ul id="fileList"></ul>
+    <div id="batchOptions" hidden>
+      <label id="txtField">TXT documents
+        <select id="txtSplit">
+          <option value="document">One per file</option>
+          <option value="lines">One per line</option>
+        </select>
+      </label>
+      <label id="textField">Text column / key<input id="textColumn" placeholder="text"></label>
+      <label id="idField">ID column / key<input id="idColumn" placeholder="id"></label>
+      <label id="sepField">CSV separator
+        <select id="separator">
+          <option value=",">Comma</option>
+          <option value=";">Semicolon</option>
+          <option value="tab">Tab</option>
+          <option value="|">Pipe</option>
+        </select>
+      </label>
+      <label>Ranking size<input type="number" id="top" min="1" max="1000" required></label>
+    </div>
   </div>
   <div id="extra" hidden>
-    <label>Document metadata (JSON object)
+    <label id="metadataField">Document metadata (JSON object)
       <textarea id="metadata" rows="3" spellcheck="false" placeholder='{"source":{"publication_date":"2026-12-27"}}'></textarea>
     </label>
     <label>Output profile
