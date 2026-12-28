@@ -40,10 +40,10 @@ function renderView() {
         $("#views").hidden = true;
         $("#view").replaceChildren();
         if (!item.corpus) return;
-        const { data, configuration, profile } = item.corpus;
+        const { configuration, profile } = item.corpus;
         $("#title").textContent = configuration.name + " · Corpus";
         $("#origin").textContent = "API result · " + profile;
-        renderCorpus($("#view"), data);
+        renderCorpus($("#view"), item.corpus);
         return;
     }
     $("#views").hidden = false;
