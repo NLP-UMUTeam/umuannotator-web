@@ -18,14 +18,6 @@ function expandable(title, value) {
 export function relations(root, data, configuration = {}) {
     const items = data.relations;
     if (!items.length) return root.append(element("p", "No relations in this document."));
-    // Keep existing stylesheet imports intact across workspace versions.
-    if (!document.getElementById("relations-css")) {
-        const link = element("link");
-        link.id = "relations-css";
-        link.rel = "stylesheet";
-        link.href = new URL("../../css/components/relations.css", import.meta.url).href;
-        document.head.append(link);
-    }
     const colors = layers(data, configuration);
     const chars = Array.from(data.text);
     const slice = (a, b) => chars.slice(a, b).join("");

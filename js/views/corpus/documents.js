@@ -1,5 +1,5 @@
-import { button, element, table } from "../utils/dom.js";
-import { views } from "./index.js";
+import { button, element, table } from "../../utils/dom.js";
+import { renderDocumentView } from "../../components/document-view.js";
 
 const pageSize = 10;
 
@@ -10,14 +10,13 @@ export function renderDocuments(root, corpus) {
         root.append(element("p", "This corpus contains no documents."));
         return;
     }
-    corpus.index ??= 0;
-    corpus.documentView ??= "Annotations";
+    const { navigation } = corpus;
     const list = element("div", null, "document-list");
     const controls = element("div", null, "row spread document-controls");
     const position = element("strong");
     position.setAttribute("aria-live", "polite");
-    const previous = button("← Previous", () => select(corpus.index - 1));
-    const next = button("Next →", () => select(corpus.index + 1));
+    const previous = button("← Previous", () => select(navigation.index - 1));
+    const next = button("Next →", () => select(navigation.index + 1));
     controls.append(previous, position, next);
     const source = element("small");
     const nav = element("nav", null, "document-nav");
@@ -25,16 +24,9 @@ export function renderDocuments(root, corpus) {
     const detail = element("section", null, "document-detail");
     root.append(list, controls, source, nav, detail);
 
-    function show(name) {
-        corpus.documentView = name;
-        for (const tab of nav.children) tab.setAttribute("aria-pressed", tab.textContent === name);
-        detail.replaceChildren();
-        views[name](detail, documents[corpus.index], corpus.configuration);
-    }
-
     function select(index, focus = false) {
         if (index < 0 || index >= count) return;
-        corpus.index = index;
+        navigation.index = index;
         previous.disabled = index === 0;
         next.disabled = index === count - 1;
         position.textContent = "Document " + (index + 1) + " of " + count;
@@ -72,7 +64,8 @@ export function renderDocuments(root, corpus) {
             pages.append(back, element("small", (start + 1) + "–" + end + " of " + count), forward);
             list.append(pages);
         }
-        show(corpus.documentView);
+        renderDocumentView(nav, detail, documents[index], corpus.configuration,
+            navigation.documentView, name => { navigation.documentView = name; });
         if (focus) {
             position.tabIndex = -1;
             position.focus({preventScroll: true});
@@ -80,6 +73,5 @@ export function renderDocuments(root, corpus) {
         }
     }
 
-    for (const name of Object.keys(views)) nav.append(button(name, () => show(name)));
-    select(corpus.index);
+    select(navigation.index);
 }

@@ -23,3 +23,14 @@ export function closeAnalysis(item) {
         state.active = state.analyses[index] || state.analyses.at(-1) || createAnalysis();
     }
 }
+
+export function createCorpusResult(data, configuration, profile) {
+    return {
+        data, configuration, profile,
+        navigation: {
+            section: "Overview",
+            index: 0,
+            documentView: "Annotations",
+        },
+    };
+}

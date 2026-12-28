@@ -1,15 +1,13 @@
-import { state, createAnalysis, closeAnalysis } from "../state.js";
+import { state, createAnalysis, closeAnalysis, createCorpusResult } from "../state.js";
 import { $, button, element } from "../utils/dom.js";
 import { renderCorpus } from "../views/corpus.js";
 import { connect, analyze, analyzeBatch } from "../api.js";
-import { views } from "../views/index.js";
+import { renderDocumentView } from "../components/document-view.js";
+import { createFileInput, updateFileControls } from "./file-input.js";
 
 const fields = { text: "#text", metadata: "#metadata", configId: "#configuration", profile: "#profile" };
 
-const batchFields = {
-    text_mode: "#txtSplit", text_column: "#textColumn", id_column: "#idColumn",
-    sep: "#separator", top: "#top",
-};
+let fileInput;
 
 function renderTabs() {
     const tabs = $("#documents");
@@ -52,56 +50,8 @@ function renderView() {
     const { data, configuration, local, profile } = item.result;
     $("#title").textContent = configuration.name;
     $("#origin").textContent = (local ? "Local example" : "API result") + " · " + profile;
-    $("#views").replaceChildren(...Object.keys(views).map(name => {
-        const tab = button(name, () => {
-            item.view = name;
-            renderView();
-            $("#views .active").focus({preventScroll: true});
-        }, item.view === name ? "active" : "");
-        tab.setAttribute("aria-pressed", name === item.view);
-        return tab;
-    }));
-    $("#view").replaceChildren();
-    views[item.view]($("#view"), data, configuration);
-}
-
-function filesChanged(item) {
-    item.corpus = null;
-    item.message = "";
-    renderFiles(item);
-    updateForm();
-    renderView();
-}
-
-function renderFiles(item) {
-    const names = item.files.map(file => file.name.toLowerCase());
-    const csv = names.some(name => name.endsWith(".csv"));
-    $("#batchOptions").hidden = !names.length;
-    $("#txtField").hidden = !names.some(name => name.endsWith(".txt"));
-    $("#sepField").hidden = !csv;
-    $("#textField").hidden = $("#idField").hidden = !csv && !names.some(name => name.endsWith(".jsonl"));
-    for (const [key, selector] of Object.entries(batchFields)) $(selector).value = item.options[key];
-    const list = $("#fileList");
-    list.replaceChildren();
-    $("#clearFiles").hidden = !item.files.length;
-    $("#chooseFiles").textContent = item.files.length ? "+ Add files" : "+ Choose files";
-    $("#fileStatus").textContent = item.files.length === 1
-        ? "1 file selected" : item.files.length + " files selected";
-    item.files.forEach((file, index) => {
-        const row = document.createElement("li");
-        const label = document.createElement("span");
-        label.textContent = file.name + " · " + file.size.toLocaleString("en") + " bytes";
-        const remove = button("Remove", () => {
-            item.files.splice(index, 1);
-            filesChanged(item);
-            $("#chooseFiles").focus();
-        });
-        remove.disabled = Boolean(item.request);
-        remove.type = "button";
-        remove.setAttribute("aria-label", "Remove " + file.name);
-        row.append(label, remove);
-        list.append(row);
-    });
+    renderDocumentView($("#views"), $("#view"), data, configuration,
+        item.view, name => { item.view = name; }, "active");
 }
 
 function updateForm() {
@@ -113,12 +63,10 @@ function updateForm() {
     $("#run").disabled = !item.request && (!selected || (batch ? !item.files.length : !item.text.trim()));
     $("#run").textContent = item.request ? "Cancel analysis" : batch ? "Analyse files" : "Analyse text";
     $("#message").textContent = item.message;
-    for (const selector of [...Object.values(fields), "#upload", "#files", "#chooseFiles", "#clearFiles", "#textMode", "#filesMode"]) {
+    for (const selector of [...Object.values(fields), "#textMode", "#filesMode"]) {
         $(selector).disabled = Boolean(item.request);
     }
-    for (const selector of Object.values(batchFields)) {
-        $(selector).disabled = !batch || !item.files.length || Boolean(item.request);
-    }
+    updateFileControls(item);
     if (batch) {
         $("#text").disabled = true;
         $("#metadata").disabled = true;
@@ -145,7 +93,7 @@ function render() {
     $("#metadataField").hidden = batch;
     $("#extra").hidden = !batch && !item.expanded;
     $("#details").setAttribute("aria-expanded", Boolean(item.expanded));
-    if (batch) renderFiles(item);
+    if (batch) fileInput.renderFiles(item);
     else $("#fileList").replaceChildren();
     updateForm();
     renderView();
@@ -212,7 +160,7 @@ async function submit(event) {
             if (!Array.isArray(data.documents) || !data.metadata || !data.metrics?.summary) {
                 throw new Error("Unexpected corpus format.");
             }
-            item.corpus = { data, configuration, profile: item.profile };
+            item.corpus = createCorpusResult(data, configuration, item.profile);
         } else {
             const data = await analyze({ ...options, text: item.text, metadata }, signal);
             if (!Array.isArray(data.annotations) || !Array.isArray(data.relations) || typeof data.text !== "string") {
@@ -240,16 +188,6 @@ function edit(item, key, value) {
 }
 
 function bindInputModes() {
-    for (const [key, selector] of Object.entries(batchFields)) {
-        $(selector).oninput = event => {
-            const item = state.active;
-            item.options[key] = event.target.value;
-            item.corpus = null;
-            item.message = "";
-            renderView();
-            updateForm();
-        };
-    }
     for (const mode of ["text", "files"]) {
         $("#" + mode + "Mode").onclick = () => {
             state.active.message = "";
@@ -257,21 +195,6 @@ function bindInputModes() {
             render();
         };
     }
-    $("#chooseFiles").onclick = () => $("#files").click();
-    $("#files").onchange = event => {
-        const item = state.active;
-        const files = Array.from(event.target.files);
-        event.target.value = "";
-        const invalid = files.filter(file => !/\.(txt|csv|jsonl)$/i.test(file.name));
-        item.files.push(...files.filter(file => !invalid.includes(file)));
-        filesChanged(item);
-        if (invalid.length) $("#fileStatus").textContent += " · Unsupported files skipped: " + invalid.length;
-    };
-    $("#clearFiles").onclick = () => {
-        state.active.files = [];
-        filesChanged(state.active);
-        $("#chooseFiles").focus();
-    };
 }
 
 export async function index() {
@@ -279,6 +202,14 @@ export async function index() {
     if (!template.ok) throw new Error("Workspace template unavailable");
     $("#app").innerHTML = await template.text();
     createAnalysis();
+    fileInput = createFileInput(() => {
+        updateForm();
+        renderView();
+    }, (item, text, filename) => {
+        edit(item, "text", text);
+        item.name = filename;
+        renderTabs();
+    });
     bindInputModes();
     for (const [key, selector] of Object.entries(fields)) {
         $(selector).oninput = event => edit(state.active, key, event.target.value);
@@ -289,23 +220,6 @@ export async function index() {
         state.active.expanded = !state.active.expanded;
         $("#extra").hidden = !state.active.expanded;
         $("#details").setAttribute("aria-expanded", state.active.expanded);
-    };
-    $("#upload").onclick = () => $("#file").click();
-    $("#file").onchange = async event => {
-        const file = event.target.files[0];
-        if (!file) return;
-        event.target.value = "";
-        const item = state.active;
-        try {
-            const text = await file.text();
-            if (item !== state.active || item.request || item.mode !== "text") return;
-            $("#text").value = text;
-            edit(item, "text", $("#text").value);
-            item.name = file.name;
-            renderTabs();
-        } catch {
-            $("#message").textContent = "Could not read the file.";
-        }
     };
     $("#example").onclick = async () => {
         try {
