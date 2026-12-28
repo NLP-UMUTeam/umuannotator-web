@@ -2,7 +2,7 @@ import { button, element } from "../utils/dom.js";
 
 const collator = new Intl.Collator("en", { numeric: true });
 
-export function rankingTable(title, items, columns, initialKey) {
+export function rankingTable(title, items, columns, initialKey, sort = {}) {
     const section = element("section");
     section.append(element("h3", title));
     if (!items.length) {
@@ -21,10 +21,10 @@ export function rankingTable(title, items, columns, initialKey) {
     wrap.append(grid);
     section.append(wrap);
 
-    let active = initialKey;
-    let descending = true;
+    let active = sort.key ?? initialKey;
+    let descending = sort.descending ?? true;
     function draw() {
-        const key = active;
+        const key = columns.find(column => column.key === active).field ?? active;
         const sorted = [...items].sort((a, b) => {
             const order = typeof a[key] === "number"
                 ? a[key] - b[key] : collator.compare(a[key], b[key]);
@@ -42,8 +42,11 @@ export function rankingTable(title, items, columns, initialKey) {
         for (const item of sorted) {
             const row = element("tr");
             for (const column of columns) {
-                const value = item[column.key];
-                row.append(element("td", column.format ? column.format(value) : value));
+                const value = item[column.field ?? column.key];
+                const cell = element("td");
+                if (column.render) cell.append(column.render(item));
+                else cell.textContent = column.format ? column.format(value) : value;
+                row.append(cell);
             }
             body.append(row);
         }
@@ -56,6 +59,8 @@ export function rankingTable(title, items, columns, initialKey) {
         cell.append(button(column.label, () => {
             descending = active === column.key ? !descending : Boolean(column.numeric);
             active = column.key;
+            sort.key = active;
+            sort.descending = descending;
             draw();
         }));
         head.append(cell);

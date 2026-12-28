@@ -1,0 +1,52 @@
+.salience-filters, .salience-split, .salience-results {
+    display: grid;
+    gap: 16px;
+}
+.salience-filters { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; }
+.salience-results { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+.salience-split { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.salience-filters > * { min-width: 0; }
+.salience-inspector {
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 18px;
+    overflow-wrap: anywhere;
+}
+.salience-inspector strong { color: var(--accent); font-size: 1.15rem; }
+.salience-inspector code { display: block; margin-top: 6px; white-space: normal; }
+.salience-inspector dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; }
+.salience-inspector dd { margin: 0; text-align: right; font-weight: 600; }
+.salience button.salience-link, .salience button.salience-bar {
+    background: transparent;
+    border: 0;
+    padding: 5px;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    color: var(--accent);
+}
+.salience button.salience-bar {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(8ch, auto);
+    gap: 12px;
+    align-items: center;
+    min-height: 40px;
+    color: inherit;
+}
+.salience-bar strong { text-align: right; }
+.salience button.salience-bar[aria-pressed=true],
+.salience button.salience-bar:hover,
+.salience .table-wrap tr:has(.salience-link[aria-pressed=true]) {
+    background: var(--soft);
+}
+.salience-bar[aria-pressed=true] .metric-track { background: white; }
+.salience-link:hover, .salience-link[aria-pressed=true] { text-decoration: underline; }
+.salience .table-wrap tr > :nth-child(n+4) { text-align: right; min-width: 4.5rem; }
+@media (max-width: 760px) {
+    .salience-split, .salience-filters { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 460px) {
+    .salience button.salience-bar { grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+    .salience-bar .metric-track { grid-column: 1 / -1; grid-row: 2; height: 8px; }
+}
